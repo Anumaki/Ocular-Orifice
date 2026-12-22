@@ -10,8 +10,9 @@ $settings = '{"AutoUpdate":false,"AutoAppUpdate":false,"AutoPreview":false,"Exte
 [IO.File]::WriteAllText((Join-Path $target 'settings.json'), $settings)
 New-Item (Join-Path $target 'Downloads') -ItemType Directory -Force | Out-Null
 Set-Content (Join-Path $target 'Downloads/preserve.txt') 'existing download'
-$args = @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/TASKS=',('/DIR="'+$target+'"'))
-$process = Start-Process -FilePath $setup -ArgumentList $args -Wait -PassThru
+$installerArguments = @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/TASKS=',('/DIR="'+$target+'"'))
+$process = Start-Process -FilePath $setup -ArgumentList $installerArguments -PassThru
+if (!$process.WaitForExit(120000)) { $process.Kill(); throw 'Installer did not exit within two minutes' }
 if ($process.ExitCode -ne 0) { throw "Installer exit code: $($process.ExitCode)" }
 try {
     foreach ($name in @('OcularOrifice.exe','OcularOrificeHost.exe','update-source.txt')) {
