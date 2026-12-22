@@ -1,6 +1,6 @@
 {
-  "version": "1.5.2",
-  "setup_url": "https://github.com/Anumaki/Ocular-Orifice/releases/download/1.5.2/Ocular-Orifice-1.5.2-Setup.exe",
-  "sha256": "581FC54CA26E63E6A3DC36872F23EA5BD26F3F316F113D81E007A8AF33F96AA0",
-  "notes": "Fix long temporary download paths and preserve completed files if final validation or moving fails."
+    "version":  "1.5.4",
+    "setup_url":  "https://github.com/Anumaki/Ocular-Orifice/releases/download/1.5.4/Ocular-Orifice-1.5.4-Setup.exe",
+    "sha256":  "f0c02b28953ea831a7b68641221166090c2c60d4063ef40e4d4d55c43747a009",
+    "notes":  "Improved video quality selection, low-resolution warning, checked format locking, and safer daily component updates. After installation, update components and retry using Best."
 }
