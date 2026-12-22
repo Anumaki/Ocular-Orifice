@@ -1,0 +1,10 @@
+*.exe
+*.mdb
+/bin/
+/provider/
+/dist/
+/test-work/
+/Downloads/
+/settings.json
+/.setup-*/
+/.provider-*/

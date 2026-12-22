@@ -1,0 +1,51 @@
+OCULAR ORIFICE 1.5.2
+BROWSER EXTENSION GUIDE / UPUTSTVO ZA BROWSER EKSTENZIJU
+
+Pri instalaciji ostavi uključeno "Register Chrome / Edge / Brave browser bridge".
+
+Korak 01 / 05 · Kopiraj putanju ekstenzije
+Izaberi jednu od dve opcije:
+A) Otvori folder ekstenzije — klikni adresnu traku Explorera, pa Ctrl+A i Ctrl+C da ručno kopiraš putanju.
+B) Kopiraj putanju — jednim klikom kopiraj tačnu putanju foldera.
+
+Slika: ručno kopiranje u Exploreru. Dugme Kopiraj putanju iznad zamenjuje taj ručni postupak. [0002.png]
+
+Korak 02 / 05 · Otvori stranicu ekstenzija
+Klikni dugme svog browsera ispod. Ono prosleđuje adresu stranice za ekstenzije direktno tom browseru.
+Chrome: chrome://extensions/
+Edge: edge://extensions/
+Brave: brave://extensions/
+Ako se stranica ne pojavi, upiši adresu u adresnu traku tog browsera i pritisni Enter. Koristi svoj uobičajeni profil.
+
+Chrome primer: gledaj adresnu traku na vrhu. Developer mode i Load unpacked objašnjeni su u sledećim koracima. [0003.png]
+
+Korak 03 / 05 · Uključi Developer mode
+Na stranici ekstenzija uključi Developer mode (režim za programere). U Chrome-u i Brave-u obično je gore desno; u Edge-u pogledaj levu bočnu traku. Uključuješ prekidač na stranici ekstenzija, ne F12 Developer Tools prozor.
+
+Chrome primer: gledaj Developer mode gore desno. U Edge-u prekidač može biti na drugom mestu. [0003.png]
+
+Korak 04 / 05 · Učitaj ekstenziju
+Klikni Load unpacked. U prozoru za izbor foldera klikni adresnu traku, nalepi putanju iz koraka 01 i pritisni Enter. Zatim klikni Select Folder.
+Izaberi browser-extension, folder u kome je manifest.json. Nemoj izabrati podfolder icons ili preuzeti ZIP. Po potrebi ponovo klikni Kopiraj putanju ispod.
+
+Slika: Load unpacked → nalepi putanju → Select Folder. Tvoje Windows korisničko ime i putanja instalacije biće drugačiji. [0004.png]
+
+Korak 05 / 05 · Zakači ekstenziju
+Otvori običan tab u browseru, pa meni Extensions pored adresne trake (ikonica slagalice). Pronađi Ocular Orifice i zakači ga na traku sa alatkama.
+
+1. Meni Extensions → Ocular Orifice
+
+2. Chrome / Brave: klikni ikonicu čiode (Pin).
+   Edge: izaberi Show in toolbar (ikonica oka ili opcija u meniju).
+
+3. Otvori YouTube video, Short ili plejlistu i klikni Ocular Orifice ikonicu da pošalješ link aplikaciji.
+
+POMOĆ
+Podrazumevani folder: %LOCALAPPDATA%\Programs\Ocular Orifice\browser-extension
+Koristi Kopiraj putanju za stvarnu putanju, uključujući instalacije na drugom mestu. Ne pomeraj i ne briši ovaj folder posle učitavanja. Ponovi pet koraka za svaki browser/profil koji koristiš.
+
+Ako ikonica ne šalje URL: ponovo pokreni Setup sa uključenim browser bridge-om, restartuj browser i pokušaj na YouTube tabu. PO-token greška ili greška preuzimanja komponenti u aplikaciji nije isto što i instalacija ekstenzije; koristi Detalji > Kopiraj log za dijagnostiku.
+
+Ponovno otvaranje: O programu > Uputstvo za browser ekstenziju. U vodiču izaberi English ili Srpski. Uputstvo možeš zatvoriti i nastaviti da lepiš linkove direktno u aplikaciju.
+
+Slika 0002 prikazuje ručno kopiranje, 0003 adresnu traku i Developer mode, a 0004 Load unpacked. Stari splash i DONE screenshotovi su uklonjeni. Korak 05 ima tekstualno uputstvo jer dostavljene slike ne prikazuju pinovanje. Slike prikazuju Chrome; Edge i Brave mogu izgledati drugačije.

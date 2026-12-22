@@ -1,0 +1,27 @@
+OCULAR ORIFICE — GitHub updater setup
+
+Repository: https://github.com/Anumaki/Ocular-Orifice
+
+1. Create a PUBLIC repository named exactly: Ocular-Orifice
+2. Upload latest.json to the repository root on the main branch.
+3. Build the installer with BUILD-v1.4.9.1.cmd + installer\OcularOrifice.iss.
+4. Calculate SHA-256 in PowerShell:
+   Get-FileHash .\dist\release\Ocular-Orifice-1.4.9.1-Setup.exe -Algorithm SHA256
+5. Put that 64-character hash into latest.json.
+6. Commit/push latest.json.
+7. GitHub repo -> Releases -> Draft a new release.
+8. Tag: v1.4.9.1
+9. Release title: Ocular Orifice 1.4.9.1
+10. Upload asset: Ocular-Orifice-1.4.9.1-Setup.exe
+11. Publish release and leave it as latest.
+
+The app reads:
+https://raw.githubusercontent.com/Anumaki/Ocular-Orifice/main/latest.json
+
+For the NEXT version, e.g. 1.5.0:
+- Build Ocular-Orifice-1.5.0-Setup.exe
+- Create Release tag v1.5.0 and upload the installer
+- Calculate SHA-256
+- Change latest.json version/setup_url/sha256/notes to 1.5.0
+- Commit latest.json
+Existing users will then see the update.

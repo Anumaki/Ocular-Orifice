@@ -1,0 +1,51 @@
+OCULAR ORIFICE 1.5.2
+BROWSER EXTENSION GUIDE / UPUTSTVO ZA BROWSER EKSTENZIJU
+
+Keep "Register Chrome / Edge / Brave browser bridge" selected during Setup.
+
+Step 01 / 05 · Copy the extension path
+Choose either option:
+A) Open extension folder — click the Explorer address bar, then Ctrl+A and Ctrl+C to copy the path manually.
+B) Copy extension path — copy the correct folder path directly with one click.
+
+Screenshot: manual copying in Explorer. Copy extension path above skips this manual action. [0002.png]
+
+Step 02 / 05 · Open the extensions page
+Click the button for your browser below. It sends the extensions page address directly to that browser.
+Chrome: chrome://extensions/
+Edge: edge://extensions/
+Brave: brave://extensions/
+If the page does not appear, enter the address in that browser’s address bar and press Enter. Use your usual profile.
+
+Chrome example: focus on the address bar at the top. Developer mode and Load unpacked are covered in the next steps. [0003.png]
+
+Step 03 / 05 · Enable Developer mode
+On the extensions page, turn on Developer mode. In Chrome and Brave it is usually at the top right; in Edge look in the left sidebar. This is the switch on the extensions page, not the F12 Developer Tools window.
+
+Chrome example: focus on Developer mode at the top right. The switch may be in a different position in Edge. [0003.png]
+
+Step 04 / 05 · Load unpacked
+Click Load unpacked. In the folder picker, click the address bar, paste the path copied in Step 01 and press Enter. Then click Select Folder.
+Choose browser-extension, the folder containing manifest.json. Do not choose its icons subfolder or the downloaded ZIP. Use Copy extension path below again if needed.
+
+Screenshot: Load unpacked → paste the path → Select Folder. Your Windows username and install path will differ. [0004.png]
+
+Step 05 / 05 · Pin the extension
+Open a normal browser tab, then open the Extensions menu beside the address bar (the puzzle-piece icon). Find Ocular Orifice and pin it to the toolbar.
+
+1. Extensions menu → Ocular Orifice
+
+2. Chrome / Brave: click the pin icon (Pin).
+   Edge: select Show in toolbar (the eye icon or menu option).
+
+3. Open a YouTube video, Short or playlist and click the Ocular Orifice icon to send its link to the app.
+
+HELP
+Default folder: %LOCALAPPDATA%\Programs\Ocular Orifice\browser-extension
+Use Copy extension path for the actual path, including custom installations. Do not move or delete this folder after loading it. Repeat the five steps for each browser/profile you use.
+
+If the icon cannot send the URL: run Setup again with the browser bridge selected, restart the browser and retry on a YouTube tab. A PO-token or component-download error in the app is separate from extension installation; use Details > Copy log for diagnosis.
+
+Reopen the guide: About > Browser extension guide. Choose English or Srpski in the guide. You can close the guide and continue pasting links directly into the app.
+
+Screenshot 0002 shows manual copying, 0003 shows the address bar and Developer mode, and 0004 shows Load unpacked. The old splash and DONE screenshots were removed. Step 05 uses text instructions because those screenshots do not show pinning. Pictures show Chrome; Edge and Brave may look different.

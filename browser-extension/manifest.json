@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Ocular Orifice",
+  "version": "1.5.4",
+  "description": "Pošalji trenutni YouTube video, Short ili playlistu u Ocular Orifice 1.5.4.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyy4CM4hA6iJiEnhkvFfbZe7vaeaktWmTE/NPCe+bx+8mlSru9JlEeFyikB6t2otV4LmAMOt7tsMgGDnBCxw+M1Q+r1iEY7voAsU79mWat36JZ0UHt56G1BqO1FsUgbmX+79FXYhc87BfQ+2H2r35cWGjUzt/HLNFpkkcju+V/Yp+Oe7tfzvv7juhRBRfCPuc8d3KYAYz/qTJRQ+ZuBlCnAULMwf3azEJZ/9LKQCn16Dpd+112PrEOjLSOxqS1WKJXSBXhAbJ8bUqZarcooMPFol2MjznqVGb9Ayy7hadXfI7IlpCgZb0/9jqYrvzzohBxv1B41bZ/NeVaE0QNQjVCwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://youtu.be/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Pošalji u Ocular Orifice",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

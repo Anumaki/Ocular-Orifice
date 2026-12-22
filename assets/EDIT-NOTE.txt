@@ -1,0 +1,6 @@
+Icon edited using the built-in image_gen tool from the user's supplied ICO.
+Prompt: Remove only the black background outside the red rounded-square silhouette,
+making outer corners transparent. Preserve red rounded edges and all interior eye,
+play and download details, colors and proportions. No redesign or text.
+The resulting PNG alpha was preserved when converting to a multi-resolution ICO
+(16, 24, 32, 48, 64, 128 and 256 pixels).

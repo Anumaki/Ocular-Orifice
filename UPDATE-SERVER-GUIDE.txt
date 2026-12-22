@@ -1,0 +1,35 @@
+OCULAR ORIFICE - UPDATE SERVER SETUP
+
+Updater u aplikaciji je spreman, ali moraš jednom da mu zadaš gde živi latest.json.
+
+PREPORUČENI WORKFLOW (GitHub Releases):
+
+1. Napravi GitHub repo za Ocular Orifice.
+2. Za svaku verziju napravi Release, npr. v1.4.9.
+3. Uploaduj Ocular-Orifice-1.4.9-Setup.exe kao asset tog Release-a.
+4. Izračunaj SHA-256 Setup fajla u PowerShell-u:
+
+   Get-FileHash .\Ocular-Orifice-1.4.9-Setup.exe -Algorithm SHA256
+
+5. Napravi latest.json u repo-u po uzoru na latest.example.json.
+6. U update-source.txt upiši SAMO raw HTTPS URL do latest.json, na primer:
+
+   https://raw.githubusercontent.com/USERNAME/REPO/main/latest.json
+
+7. Ponovo build/compile installer. update-source.txt ulazi u instalaciju.
+
+ZA SLEDEĆE VERZIJE:
+- uploaduj novi Setup.exe na GitHub Release
+- izračunaj novi SHA-256
+- promeni latest.json: version, setup_url, sha256, notes
+- korisnici kliknu O programu > Proveri ažuriranja
+
+Manifest format:
+{
+  "version": "1.5.0",
+  "setup_url": "https://.../Ocular-Orifice-1.5.0-Setup.exe",
+  "sha256": "64_HEX_CHARACTERS",
+  "notes": "Kratak opis izmena."
+}
+
+Ako sha256 ostaviš prazan, updater radi bez hash provere, ali to nije preporučeno.

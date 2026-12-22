@@ -1,0 +1,52 @@
+name: Windows build and in-app release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'source/**'
+      - 'assets/**'
+      - 'installer/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - '.github/workflows/release.yml'
+      - 'build.ps1'
+      - 'test.ps1'
+      - 'package.ps1'
+      - 'RELEASE-NOTES.md'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ocular-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Build and test Windows application
+        run: ./package.ps1
+      - name: Test yt-dlp format selection offline
+        run: |
+          python -m pip install yt-dlp==2026.12.12
+          if ($LASTEXITCODE -ne 0) { throw 'yt-dlp test dependency installation failed' }
+          & ./test-work/Tests.exe --format-selectors | Set-Content -Encoding UTF8 ./test-work/selectors.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Selector export failed' }
+          python tests/format_selection.py ./test-work/selectors.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Format regression tests failed' }
+      - name: Build installer
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $compiler)) { throw 'Inno Setup 6 is missing on the Windows runner' }
+          & $compiler installer/OcularOrifice.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
+      - name: Verify installer and preservation of user data
+        run: ./scripts/test-installer.ps1
+      - name: Publish verified release and update manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/publish-release.ps1
