@@ -13,9 +13,11 @@ $hash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant()
 git fetch origin main
 if ($LASTEXITCODE -ne 0) { throw 'Could not fetch release branch' }
 if ((git rev-parse origin/main).Trim() -ne $env:GITHUB_SHA) { throw 'Main changed during the build; release stopped' }
-$existing = & gh release view $version --repo $repo --json isDraft 2>$null
-if ($LASTEXITCODE -eq 0) {
-    if (!(($existing | ConvertFrom-Json).isDraft)) { throw 'This version is already published; bump the version before publishing again' }
+$releaseList = & gh release list --repo $repo --limit 100 --json tagName,isDraft
+if ($LASTEXITCODE -ne 0) { throw 'Could not list existing releases' }
+$existing = @($releaseList | ConvertFrom-Json | Where-Object { $_.tagName -eq $version })
+if ($existing.Count -gt 0) {
+    if (!$existing[0].isDraft) { throw 'This version is already published; bump the version before publishing again' }
 } else {
     & gh release create $version --repo $repo --target $env:GITHUB_SHA --draft --title "Ocular Orifice $version" --notes-file RELEASE-NOTES.md
     if ($LASTEXITCODE -ne 0) { throw 'Draft release creation failed' }
